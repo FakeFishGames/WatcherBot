@@ -43,4 +43,21 @@ public class MiscCommandModule : BaseCommandModule
     [Description("warning disclaimer")]
     public async Task Warning(CommandContext context, [Description("useless fluff")] params string[] fluff) =>
         await context.RespondAsync("!warn and !warnings are Dyno commands and Dyno has now moved all commands into slash commands, try /warn or /warnings instead.");
+
+    [Command("chiho")]
+    [Description("kill chiho")]
+    public async Task Chiho(CommandContext context)
+    {
+        const ulong chihoId = 992178127516205116;
+        if (context.Guild is not { } guild)
+        {
+            await context.RespondAsync("who?");
+            return;
+        }
+
+        if (await guild.GetMemberAsync(chihoId) is { CommunicationDisabledUntil: not null }) { return; }
+
+        await guild.TimeoutAsync(chihoId, TimeSpan.FromSeconds(10), "cringe (democracy)");
+        await context.RespondAsync($"<@{chihoId}> https://tenor.com/b18Ql.gif");
+    }
 }
